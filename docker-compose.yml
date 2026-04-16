@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  flask:
+    build: .
+    command: python app_flask.py
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+
+  fastapi:
+    build: .
+    command: uvicorn app_api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+
+  streamlit:
+    build: .
+    command: streamlit run app_streamlit.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data

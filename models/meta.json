@@ -1,0 +1,68 @@
+{
+  "best_model": "LightGBM",
+  "use_scaled": false,
+  "results": {
+    "Logistic Regression": {
+      "accuracy": 0.6156,
+      "f1": 0.3757,
+      "roc_auc": 0.6581
+    },
+    "Random Forest": {
+      "accuracy": 0.7891,
+      "f1": 0.0,
+      "roc_auc": 0.6435
+    },
+    "XGBoost": {
+      "accuracy": 0.7415,
+      "f1": 0.2692,
+      "roc_auc": 0.6354
+    },
+    "LightGBM": {
+      "accuracy": 0.7551,
+      "f1": 0.25,
+      "roc_auc": 0.6628
+    }
+  },
+  "feature_importance": {
+    "MonthlyIncome": 494,
+    "DailyRate": 484,
+    "MonthlyRate": 483,
+    "HourlyRate": 386,
+    "Age": 353,
+    "TotalWorkingYears": 336,
+    "DistanceFromHome": 326,
+    "YearsAtCompany": 314,
+    "YearsInCurrentRole": 293,
+    "YearsWithCurrManager": 240
+  },
+  "feature_names": [
+    "Age",
+    "BusinessTravel",
+    "DailyRate",
+    "Department",
+    "DistanceFromHome",
+    "Education",
+    "EnvironmentSatisfaction",
+    "Gender",
+    "HourlyRate",
+    "JobInvolvement",
+    "JobLevel",
+    "JobSatisfaction",
+    "MaritalStatus",
+    "MonthlyIncome",
+    "MonthlyRate",
+    "NumCompaniesWorked",
+    "OverTime",
+    "PercentSalaryHike",
+    "PerformanceRating",
+    "RelationshipSatisfaction",
+    "StockOptionLevel",
+    "TotalWorkingYears",
+    "TrainingTimesLastYear",
+    "WorkLifeBalance",
+    "YearsAtCompany",
+    "YearsInCurrentRole",
+    "YearsSinceLastPromotion",
+    "YearsWithCurrManager"
+  ]
+}
