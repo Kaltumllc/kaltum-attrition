@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Optional
-import joblib, json, numpy as np
+import joblib, json, os, numpy as np
 
 # ── Load Artifacts ──────────────────────────────────────────────────────────
 model    = joblib.load('models/best_model.pkl')
@@ -24,8 +24,20 @@ app = FastAPI(
     description="Predict employee attrition risk using ML models trained on IBM HR data.",
     version="1.0.0"
 )
-app.add_middleware(CORSMiddleware, allow_origins=["*"],
-                   allow_methods=["*"], allow_headers=["*"])
+_allowed_origins = [
+    o.strip()
+    for o in os.getenv(
+        "ALLOWED_ORIGINS",
+        "https://kaltum.com,https://www.kaltum.com,http://localhost:8501,http://localhost:3000",
+    ).split(",")
+    if o.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_allowed_origins,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
+)
 
 # ── Schemas ─────────────────────────────────────────────────────────────────
 class EmployeeInput(BaseModel):
